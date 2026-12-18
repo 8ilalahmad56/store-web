@@ -126,7 +126,7 @@ $csrf  = getCsrfToken();
                   <td>
                     <img src="/api/image.php?id=<?= (int)$p['id'] ?>"
                          alt="<?= htmlspecialchars($p['product_name']) ?>"
-                         class="rounded border object-fit-cover"
+                         class="rounded border object-fit-contain bg-white p-1"
                          width="64" height="48">
                   </td>
                   <td class="fw-semibold"><?= htmlspecialchars($p['product_name']) ?></td>

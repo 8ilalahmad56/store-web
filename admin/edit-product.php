@@ -145,7 +145,7 @@ $csrf = getCsrfToken();
               <img
                 src="/api/image.php?id=<?= (int)$product['id'] ?>"
                 alt="<?= htmlspecialchars($product['product_name']) ?>"
-                class="rounded border object-fit-cover"
+                class="rounded border object-fit-contain bg-white p-1"
                 width="150"
                 height="110">
             </div>

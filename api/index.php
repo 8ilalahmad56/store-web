@@ -116,9 +116,9 @@ require_once dirname(__DIR__) . '/includes/header.php';
         ?>
           <div class="col-sm-6 col-lg-4 col-xl-3">
             <div class="card h-100 border-0 shadow-sm">
-              <div class="ratio ratio-4x3 bg-secondary bg-opacity-10 border-bottom">
+              <div class="bg-white border-bottom d-flex align-items-center justify-content-center p-2" style="height: 220px;">
                 <img src="/api/image.php?id=<?= (int)$p['id'] ?>"
-                     class="card-img-top object-fit-cover"
+                     class="mw-100 mh-100 object-fit-contain"
                      alt="<?= htmlspecialchars($p['product_name']) ?>"
                      loading="lazy">
               </div>
