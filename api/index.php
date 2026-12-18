@@ -15,7 +15,7 @@ $products = $pdo->query(
      ORDER BY p.created_at DESC'
 )->fetchAll();
 
-$whatsappNumber = '923000000000'; // Replace with your store WhatsApp number (no + or spaces)
+$whatsappNumber = '923024315152'; // Store WhatsApp number (no + or spaces)
 require_once dirname(__DIR__) . '/includes/header.php';
 ?>
 
@@ -216,11 +216,11 @@ require_once dirname(__DIR__) . '/includes/header.php';
                 <h4 class="fw-bold mb-3">Shafi Plywood &amp; Hardware</h4>
                 <p class="mb-2">
                   <i class="bi bi-telephone-fill text-warning me-2"></i>
-                  <strong>Phone:</strong> +92 300 0000000
+                  <strong>Phone:</strong> <a href="tel:03024315152" class="text-decoration-none text-dark">03024315152</a>
                 </p>
                 <p class="mb-2">
                   <i class="bi bi-geo-alt-fill text-warning me-2"></i>
-                  <strong>Address:</strong> Main Hardware Market, Lahore, Pakistan
+                  <strong>Address:</strong> Khawaja Market, Awan Town, Lahore
                 </p>
                 <p class="mb-0">
                   <i class="bi bi-clock-fill text-warning me-2"></i>

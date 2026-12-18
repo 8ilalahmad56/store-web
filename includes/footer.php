@@ -22,8 +22,8 @@
         </div>
         <div class="col-md-4">
           <h6 class="text-uppercase fw-semibold mb-3">Store Contact</h6>
-          <p class="small text-secondary mb-1"><i class="bi bi-telephone me-2 text-warning"></i>+92 300 0000000</p>
-          <p class="small text-secondary mb-1"><i class="bi bi-geo-alt me-2 text-warning"></i>Main Hardware Market, Lahore, Pakistan</p>
+          <p class="small text-secondary mb-1"><i class="bi bi-telephone me-2 text-warning"></i><a href="tel:03024315152" class="link-secondary text-decoration-none">03024315152</a></p>
+          <p class="small text-secondary mb-1"><i class="bi bi-geo-alt me-2 text-warning"></i>Khawaja Market, Awan Town, Lahore</p>
           <p class="small text-secondary mb-0"><i class="bi bi-clock me-2 text-warning"></i>Mon – Sat: 9:00 AM – 8:00 PM</p>
         </div>
       </div>

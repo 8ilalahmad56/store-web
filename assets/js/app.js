@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!grid || !searchInput || !categoryFilter) return;
 
-  const whatsapp = grid.dataset.whatsapp || '923000000000';
+  const whatsapp = grid.dataset.whatsapp || '923024315152';
   let debounceTimer = null;
 
   function escapeHtml(text) {

@@ -19,8 +19,11 @@ if ($categoryId) {
 }
 
 if ($search !== '') {
-    $sql .= ' AND (p.product_name ILIKE :search OR p.description ILIKE :search OR c.category_name ILIKE :search)';
-    $params[':search'] = '%' . $search . '%';
+    $likeSearch = '%' . $search . '%';
+    $sql .= ' AND (p.product_name ILIKE :search_name OR p.description ILIKE :search_desc OR c.category_name ILIKE :search_cat)';
+    $params[':search_name'] = $likeSearch;
+    $params[':search_desc'] = $likeSearch;
+    $params[':search_cat']  = $likeSearch;
 }
 
 $sql .= ' ORDER BY p.created_at DESC';

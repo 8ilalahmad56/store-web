@@ -1,5 +1,5 @@
-
 <?php
+declare(strict_types=1);
 require_once __DIR__ . '/../includes/db.php';
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
@@ -16,9 +16,11 @@ $stmt = $pdo->prepare(
 $stmt->execute(['id' => $id]);
 $row = $stmt->fetch();
 
-if (!$row || empty($row['image_data_base64']) || empty($row['image_type'])) {
-    http_response_code(404);
-    header('Content-Type: image/svg+xml');
+function servePlaceholderImage(int $statusCode = 404): never
+{
+    http_response_code($statusCode);
+    header('Content-Type: image/svg+xml; charset=utf-8');
+    header('Cache-Control: no-cache, must-revalidate');
 
     echo '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">
         <rect width="100%" height="100%" fill="#e9ecef"/>
@@ -32,13 +34,29 @@ if (!$row || empty($row['image_data_base64']) || empty($row['image_type'])) {
     exit;
 }
 
-header('Content-Type: ' . $row['image_type']);
-header('Cache-Control: no-cache, must-revalidate');
-$imageData = base64_decode($row['image_data_base64'], true);
-if ($imageData === false) {
+if (!$row || empty($row['image_data_base64']) || empty($row['image_type'])) {
+    servePlaceholderImage(404);
+}
+
+$allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+$imageType = strtolower(trim((string)$row['image_type']));
+if (!in_array($imageType, $allowedTypes, true)) {
+    servePlaceholderImage(415);
+}
+
+$cleanedBase64 = preg_replace('/\s+/', '', (string)$row['image_data_base64']);
+$imageData = ($cleanedBase64 !== null && $cleanedBase64 !== '')
+    ? base64_decode($cleanedBase64, true)
+    : false;
+
+if ($imageData === false || $imageData === '') {
     http_response_code(500);
     exit('Unable to decode image data.');
 }
+
+header('Content-Type: ' . $imageType);
+header('Cache-Control: no-cache, must-revalidate');
+header('X-Content-Type-Options: nosniff');
 header('Content-Length: ' . strlen($imageData));
 
 echo $imageData;

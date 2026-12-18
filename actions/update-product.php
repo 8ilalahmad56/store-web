@@ -1,4 +1,3 @@
-
 <?php
 
 
@@ -155,7 +154,8 @@ try {
         $stmt->execute();
     }
 
-    header('Location: /admin/dashboard.php?updated=1');
+    setFlash('success', 'Product updated successfully.');
+    header('Location: /admin/dashboard.php');
     exit;
 
 } catch (Throwable $e) {
