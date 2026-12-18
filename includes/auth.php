@@ -1,17 +1,72 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/db.php';
+
+final class NeonPdoSessionHandler implements SessionHandlerInterface
+{
+    public function open(string $path, string $name): bool { return true; }
+    public function close(): bool { return true; }
+
+    public function read(string $id): string|false
+    {
+        global $pdo;
+        $stmt = $pdo->prepare('SELECT session_data FROM php_sessions WHERE session_id = :id');
+        $stmt->execute(['id' => $id]);
+        $stored = $stmt->fetchColumn();
+        if ($stored === false) {
+            return '';
+        }
+        $decoded = base64_decode((string)$stored, true);
+        return $decoded === false ? '' : $decoded;
+    }
+
+    public function write(string $id, string $data): bool
+    {
+        global $pdo;
+        $stmt = $pdo->prepare(
+            'INSERT INTO php_sessions (session_id, session_data, last_activity)
+             VALUES (:id, :data, :activity)
+             ON CONFLICT (session_id) DO UPDATE
+             SET session_data = EXCLUDED.session_data,
+                 last_activity = EXCLUDED.last_activity'
+        );
+        return $stmt->execute([
+            'id' => $id,
+            'data' => base64_encode($data),
+            'activity' => time(),
+        ]);
+    }
+
+    public function destroy(string $id): bool
+    {
+        global $pdo;
+        $stmt = $pdo->prepare('DELETE FROM php_sessions WHERE session_id = :id');
+        return $stmt->execute(['id' => $id]);
+    }
+
+    public function gc(int $max_lifetime): int|false
+    {
+        global $pdo;
+        $stmt = $pdo->prepare('DELETE FROM php_sessions WHERE last_activity < :cutoff');
+        $stmt->execute(['cutoff' => time() - $max_lifetime]);
+        return $stmt->rowCount();
+    }
+}
+
 if (session_status() === PHP_SESSION_NONE) {
     $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
 
     session_set_cookie_params([
         'lifetime' => 0,
-        'path'     => '/',
-        'secure'   => $isHttps,
+        'path' => '/',
+        'secure' => $isHttps,
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
+
+    session_set_save_handler(new NeonPdoSessionHandler(), true);
     session_start();
 }
 
@@ -24,7 +79,7 @@ function requireAdmin(): void
 {
     if (!isAdminLoggedIn()) {
         setFlash('warning', 'Please log in to access the admin dashboard.');
-        header('Location: http://localhost:8000/api/login.php');
+        header('Location: /api/login.php');
         exit;
     }
 }

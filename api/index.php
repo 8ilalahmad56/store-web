@@ -6,7 +6,7 @@ $pageTitle = 'Shafi Plywood & Hardware | Quality Hardware Products';
 // Fetch all categories
 $categories = $pdo->query('SELECT id, category_name FROM categories ORDER BY id ASC')->fetchAll();
 
-// Fetch initial live products from MySQL
+// Fetch initial live products from Neon PostgreSQL
 $products = $pdo->query(
     'SELECT p.id, p.product_name, p.price, p.description, p.category_id,
             p.image_type, c.category_name
@@ -120,7 +120,7 @@ require_once dirname(__DIR__) . '/includes/header.php';
           <div class="col-sm-6 col-lg-4 col-xl-3">
             <div class="card h-100 border-0 shadow-sm">
               <div class="ratio ratio-4x3 bg-secondary bg-opacity-10 border-bottom">
-                <img src="/image.php?id=<?= (int)$p['id'] ?>"
+                <img src="/api/image.php?id=<?= (int)$p['id'] ?>"
                      class="card-img-top object-fit-cover"
                      alt="<?= htmlspecialchars($p['product_name']) ?>"
                      loading="lazy">

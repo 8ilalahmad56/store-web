@@ -4,13 +4,13 @@ require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/auth.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: /login.php');
+    header('Location: /api/login.php');
     exit;
 }
 
 if (!verifyCsrfToken($_POST['csrf_token'] ?? null)) {
     setFlash('danger', 'Invalid security token. Please try again.');
-    header('Location: /login.php');
+    header('Location: /api/login.php');
     exit;
 }
 
@@ -19,7 +19,7 @@ $password   = (string)($_POST['password'] ?? '');
 
 if ($identifier === '' || $password === '') {
     setFlash('warning', 'Please enter both username/email and password.');
-    header('Location: /login.php');
+    header('Location: /api/login.php');
     exit;
 }
 
@@ -39,7 +39,7 @@ $admin = $stmt->fetch();
 
 if (!$admin || !password_verify($password, $admin['password'])) {
     setFlash('danger', 'Invalid username/email or password.');
-    header('Location: /login.php');
+    header('Location: /api/login.php');
     exit;
 }
 

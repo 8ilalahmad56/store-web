@@ -19,7 +19,7 @@ if ($categoryId) {
 }
 
 if ($search !== '') {
-    $sql .= ' AND (p.product_name LIKE :search OR p.description LIKE :search OR c.category_name LIKE :search)';
+    $sql .= ' AND (p.product_name ILIKE :search OR p.description ILIKE :search OR c.category_name ILIKE :search)';
     $params[':search'] = '%' . $search . '%';
 }
 

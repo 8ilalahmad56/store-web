@@ -13,11 +13,11 @@
         <div class="col-md-3">
           <h6 class="text-uppercase fw-semibold mb-3">Quick Links</h6>
           <ul class="list-unstyled small mb-0">
-            <li class="mb-1"><a href="/index.php#home" class="link-secondary text-decoration-none">Home</a></li>
-            <li class="mb-1"><a href="/index.php#categories" class="link-secondary text-decoration-none">Categories</a></li>
-            <li class="mb-1"><a href="/index.php#products" class="link-secondary text-decoration-none">Products</a></li>
-            <li class="mb-1"><a href="/index.php#about" class="link-secondary text-decoration-none">About Us</a></li>
-            <li><a href="/index.php#contact" class="link-secondary text-decoration-none">Contact Us</a></li>
+            <li class="mb-1"><a href="/api/index.php#home" class="link-secondary text-decoration-none">Home</a></li>
+            <li class="mb-1"><a href="/api/index.php#categories" class="link-secondary text-decoration-none">Categories</a></li>
+            <li class="mb-1"><a href="/api/index.php#products" class="link-secondary text-decoration-none">Products</a></li>
+            <li class="mb-1"><a href="/api/index.php#about" class="link-secondary text-decoration-none">About Us</a></li>
+            <li><a href="/api/index.php#contact" class="link-secondary text-decoration-none">Contact Us</a></li>
           </ul>
         </div>
         <div class="col-md-4">
@@ -30,7 +30,7 @@
       <hr class="border-secondary my-4">
       <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-secondary">
         <span>&copy; <?= date('Y') ?> Shafi Plywood &amp; Hardware. All rights reserved.</span>
-        <a href="/login.php" class="link-warning text-decoration-none mt-2 mt-sm-0">Admin Portal</a>
+        <a href="/api/login.php" class="link-warning text-decoration-none mt-2 mt-sm-0">Admin Portal</a>
       </div>
     </div>
   </footer>

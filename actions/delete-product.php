@@ -17,8 +17,8 @@ if (!$id) {
     exit;
 }
 
-// Deletes the row and its associated LONGBLOB image_data automatically
-$stmt = $pdo->prepare('DELETE FROM products WHERE id = :id LIMIT 1');
+// Deletes the row and its associated BYTEA image_data automatically
+$stmt = $pdo->prepare('DELETE FROM products WHERE id = :id');
 $stmt->execute([':id' => $id]);
 
 setFlash('success', 'Product and its image were deleted.');

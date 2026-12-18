@@ -10,13 +10,13 @@ if (!$id || $id <= 0) {
 }
 
 $stmt = $pdo->prepare(
-    'SELECT image_data, image_type FROM products WHERE id = :id LIMIT 1'
+    "SELECT encode(image_data, 'base64') AS image_data_base64, image_type FROM products WHERE id = :id LIMIT 1"
 );
 
 $stmt->execute(['id' => $id]);
 $row = $stmt->fetch();
 
-if (!$row || empty($row['image_data']) || empty($row['image_type'])) {
+if (!$row || empty($row['image_data_base64']) || empty($row['image_type'])) {
     http_response_code(404);
     header('Content-Type: image/svg+xml');
 
@@ -34,7 +34,12 @@ if (!$row || empty($row['image_data']) || empty($row['image_type'])) {
 
 header('Content-Type: ' . $row['image_type']);
 header('Cache-Control: no-cache, must-revalidate');
-header('Content-Length: ' . strlen($row['image_data']));
+$imageData = base64_decode($row['image_data_base64'], true);
+if ($imageData === false) {
+    http_response_code(500);
+    exit('Unable to decode image data.');
+}
+header('Content-Length: ' . strlen($imageData));
 
-echo $row['image_data'];
+echo $imageData;
 exit;

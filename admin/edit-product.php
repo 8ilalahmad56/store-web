@@ -9,7 +9,7 @@ $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
 if (!$id) {
     setFlash('danger', 'Invalid product ID.');
-    header('Location: http://localhost:8000/admin/dashboard.php');
+    header('Location: /admin/dashboard.php');
     exit;
 }
 
@@ -25,7 +25,7 @@ $product = $stmt->fetch();
 
 if (!$product) {
     setFlash('danger', 'Product not found.');
-    header('Location: http://localhost:8000/admin/dashboard.php');
+    header('Location: /admin/dashboard.php');
     exit;
 }
 
@@ -53,11 +53,11 @@ $csrf = getCsrfToken();
 <nav class="navbar navbar-dark bg-dark shadow-sm mb-4">
   <div class="container">
     <a class="navbar-brand fw-bold text-warning"
-       href="http://localhost:8000/admin/dashboard.php">
+       href="/admin/dashboard.php">
       Shafi Admin
     </a>
 
-    <a href="http://localhost:8000/admin/dashboard.php"
+    <a href="/admin/dashboard.php"
        class="btn btn-outline-light btn-sm">
       Back to Dashboard
     </a>
@@ -82,7 +82,7 @@ $csrf = getCsrfToken();
 
         <div class="card-body p-4">
 
-          <form action="http://localhost:8000/actions/update-product.php"
+          <form action="/actions/update-product.php"
                 method="POST"
                 enctype="multipart/form-data">
 
@@ -144,7 +144,7 @@ $csrf = getCsrfToken();
               <label class="form-label fw-semibold d-block">Current Image</label>
 
               <img
-                src="http://localhost:8000/api/image.php?id=<?= (int)$product['id'] ?>"
+                src="/api/image.php?id=<?= (int)$product['id'] ?>"
                 alt="<?= htmlspecialchars($product['product_name']) ?>"
                 class="rounded border object-fit-cover"
                 width="150"

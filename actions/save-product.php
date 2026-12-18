@@ -35,14 +35,14 @@ if (!$img['ok']) {
 }
 
 $stmt = $pdo->prepare(
-    'INSERT INTO products (product_name, category_id, price, description, image_data, image_type)
-     VALUES (:name, :cat, :price, :desc, :img, :type)'
+    "INSERT INTO products (product_name, category_id, price, description, image_data, image_type)
+     VALUES (:name, :cat, :price, :desc, decode(:img, 'base64'), :type)"
 );
 $stmt->bindValue(':name', $name);
 $stmt->bindValue(':cat', $categoryId, PDO::PARAM_INT);
 $stmt->bindValue(':price', number_format($price, 2, '.', ''));
 $stmt->bindValue(':desc', $desc);
-$stmt->bindValue(':img', $img['data'], PDO::PARAM_LOB);
+$stmt->bindValue(':img', base64_encode($img['data']));
 $stmt->bindValue(':type', $img['type']);
 $stmt->execute();
 

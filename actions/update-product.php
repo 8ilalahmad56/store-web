@@ -10,7 +10,7 @@ requireAdmin();
 
 // Only POST requests allowed
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: http://localhost:8000/admin/dashboard.php');
+    header('Location: /admin/dashboard.php');
     exit;
 }
 
@@ -112,14 +112,14 @@ try {
         }
 
         // Update product WITH new image
-        $sql = 'UPDATE products SET
+        $sql = "UPDATE products SET
                     product_name = :product_name,
                     category_id = :category_id,
                     price = :price,
                     description = :description,
-                    image_data = :image_data,
+                    image_data = decode(:image_data, 'base64'),
                     image_type = :image_type
-                WHERE id = :id';
+                WHERE id = :id";
 
         $stmt = $pdo->prepare($sql);
 
@@ -127,7 +127,7 @@ try {
         $stmt->bindValue(':category_id', $categoryId, PDO::PARAM_INT);
         $stmt->bindValue(':price', $price);
         $stmt->bindValue(':description', $description);
-        $stmt->bindValue(':image_data', $imageData, PDO::PARAM_LOB);
+        $stmt->bindValue(':image_data', base64_encode($imageData));
         $stmt->bindValue(':image_type', $imageType);
         $stmt->bindValue(':id', $id, PDO::PARAM_INT);
 
@@ -155,7 +155,7 @@ try {
         $stmt->execute();
     }
 
-    header('Location: http://localhost:8000/admin/dashboard.php?updated=1');
+    header('Location: /admin/dashboard.php?updated=1');
     exit;
 
 } catch (Throwable $e) {

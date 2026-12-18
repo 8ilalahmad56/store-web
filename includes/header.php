@@ -14,7 +14,7 @@ $pageTitle = $pageTitle ?? 'Shafi Plywood & Hardware';
 <body class="bg-light text-dark d-flex flex-column min-vh-100">
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
     <div class="container">
-      <a class="navbar-brand fw-bold text-warning" href="/index.php#home">
+      <a class="navbar-brand fw-bold text-warning" href="/api/index.php#home">
         <i class="bi bi-tools me-2"></i>Shafi Plywood &amp; Hardware
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"

@@ -22,7 +22,7 @@ $flash = getFlash();
     <div class="row justify-content-center">
       <div class="col-sm-10 col-md-7 col-lg-5">
         <div class="text-center mb-4">
-          <a href="/index.php" class="text-decoration-none text-dark">
+          <a href="/api/index.php" class="text-decoration-none text-dark">
             <h4 class="fw-bold mb-1"><i class="bi bi-tools text-warning me-2"></i>Shafi Plywood &amp; Hardware</h4>
           </a>
           <p class="text-muted small mb-0">Administrator Sign In</p>
@@ -51,7 +51,7 @@ $flash = getFlash();
             </form>
           </div>
           <div class="card-footer bg-white text-center py-3">
-            <a href="/index.php" class="small text-decoration-none text-muted">
+            <a href="/api/index.php" class="small text-decoration-none text-muted">
               <i class="bi bi-arrow-left me-1"></i>Back to Storefront
             </a>
           </div>

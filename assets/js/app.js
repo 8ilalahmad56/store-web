@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="col-sm-6 col-lg-4 col-xl-3">
           <div class="card h-100 border-0 shadow-sm">
             <div class="ratio ratio-4x3 bg-secondary bg-opacity-10 border-bottom">
-              <img src="/image.php?id=${Number(p.id)}"
+              <img src="/api/image.php?id=${Number(p.id)}"
                    class="card-img-top object-fit-cover"
                    alt="${name}"
                    loading="lazy">

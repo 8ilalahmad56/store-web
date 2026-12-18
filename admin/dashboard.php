@@ -35,7 +35,7 @@ $csrf  = getCsrfToken();
       </a>
       <div class="d-flex align-items-center gap-2">
         
-        <a href="http://localhost:8000/api/index.php" target="_blank" class="btn btn-outline-light btn-sm">
+        <a href="/api/index.php" target="_blank" class="btn btn-outline-light btn-sm">
   <i class="bi bi-box-arrow-up-right me-1"></i>View Store
 </a>
         <a href="/admin/add-product.php" class="btn btn-warning btn-sm text-dark fw-semibold">
@@ -124,7 +124,7 @@ $csrf  = getCsrfToken();
               <?php foreach ($products as $p): ?>
                 <tr>
                   <td>
-                    <img src="/image.php?id=<?= (int)$p['id'] ?>"
+                    <img src="/api/image.php?id=<?= (int)$p['id'] ?>"
                          alt="<?= htmlspecialchars($p['product_name']) ?>"
                          class="rounded border object-fit-cover"
                          width="64" height="48">

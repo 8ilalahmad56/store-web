@@ -19,8 +19,8 @@ $flash = getFlash();
 <body class="bg-light">
   <nav class="navbar navbar-dark bg-dark shadow-sm mb-4">
     <div class="container">
-      <a class="navbar-brand fw-bold text-warning" href="http://localhost:8000/admin/dashboard.php">Shafi Admin</a>
-      <a href="http://localhost:8000/admin/dashboard.php" class="btn btn-outline-light btn-sm">Back to Dashboard</a>
+      <a class="navbar-brand fw-bold text-warning" href="/admin/dashboard.php">Shafi Admin</a>
+      <a href="/admin/dashboard.php" class="btn btn-outline-light btn-sm">Back to Dashboard</a>
     </div>
   </nav>
 
@@ -36,7 +36,7 @@ $flash = getFlash();
             <h5 class="fw-bold mb-0">Add New Product</h5>
           </div>
           <div class="card-body p-4">
-            <form action="http://localhost:8000/actions/save-product.php" method="POST" enctype="multipart/form-data">
+            <form action="/actions/save-product.php" method="POST" enctype="multipart/form-data">
               <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(getCsrfToken()) ?>">
 
               <div class="mb-3">
