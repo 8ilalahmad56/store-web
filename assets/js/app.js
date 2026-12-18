@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <a href="https://wa.me/${whatsapp}?text=${msg}"
                  target="_blank" rel="noopener noreferrer"
                  class="btn btn-success btn-sm w-100 fw-semibold mt-2">
-                <i class="bi bi-whatsapp me-1"></i>Contact for Price / WhatsApp
+                <i class="bi bi-whatsapp me-1"></i>Contact for Purchasing
               </a>
             </div>
           </div>

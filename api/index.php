@@ -33,9 +33,6 @@ require_once dirname(__DIR__) . '/includes/header.php';
           screwdrivers, and plywood hardware—built for strength, style, and everyday reliability.
         </p>
         <div class="d-flex flex-wrap gap-2">
-          <a href="#products" class="btn btn-warning btn-lg text-dark fw-semibold px-4">
-            <i class="bi bi-bag-check me-2"></i>Shop Products
-          </a>
           <a href="#contact" class="btn btn-outline-light btn-lg px-4">
             <i class="bi bi-whatsapp me-2"></i>Contact Store
           </a>
@@ -137,7 +134,7 @@ require_once dirname(__DIR__) . '/includes/header.php';
                 <a href="https://wa.me/<?= htmlspecialchars($whatsappNumber) ?>?text=<?= $waText ?>"
                    target="_blank" rel="noopener noreferrer"
                    class="btn btn-success btn-sm w-100 fw-semibold mt-2">
-                  <i class="bi bi-whatsapp me-1"></i>Contact for Price / WhatsApp
+                  <i class="bi bi-whatsapp me-1"></i>Contact for Purchasing
                 </a>
               </div>
             </div>
